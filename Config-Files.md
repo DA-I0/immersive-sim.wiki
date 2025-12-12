@@ -3,7 +3,7 @@ Parameters of certain game elements are configured in special config files to si
 This section aims to present structure of all config files available in the project and explain how to use them to set up new objects for the game.
 
 Currently available config files include:
-- [Default settings]()
-- [Dialogue node]()
-- [Item]()
-- [Shop]()
+- [Default settings](https://github.com/DA-I0/immersive-sim/wiki/Default-Settings)
+- [Dialogue node](https://github.com/DA-I0/immersive-sim/wiki/Dialogue-Node)
+- [Item](https://github.com/DA-I0/immersive-sim/wiki/Item)
+- [Shop](https://github.com/DA-I0/immersive-sim/wiki/Store)
