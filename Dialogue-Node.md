@@ -55,11 +55,11 @@ Time checks use 24 hour format, money is always an integer.
 
 ## Effects
 ```
-effects=["shop:store_ID", "var:test_var:set:123", "quest:quest_1:set:2", "time:change:1:30", "stamina:change:-30:player", "money:change:100:player"]
+effects=["shop:store_node_ID", "var:test_var:set:123", "quest:quest_1:set:2", "time:change:1:30", "stamina:change:-30:player", "money:change:100:player"]
 ```
 
 ### Options:
-- **shop:<shop_id>** - open shop with provided ID.
+- **shop:<shop_node_id>** - open shop attached to the interacted object under the provided "shop_node_id" node.
 - **var:<variable_id>:<operation\>:<value\>** - modify variable "variable_id" to/by provided value, based on operation.
 - **quest:<quest_id>:<operation\>:<value\>** - modify quest with id "quest_id" to/by provided value, based on operation.  **Quest manager isn't implemented yet.**
 - **time:<operation\>:<hours\>:<minutes\>** - change time to/by "hours" and "minutes" values.
