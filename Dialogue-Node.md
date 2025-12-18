@@ -37,28 +37,38 @@ Providing dialogue node id will continue the conversation while using *"end"* wi
 
 ## Requirements
 ```
-requirements=["var:test_var:eq:0", "var:test_var:gt:0", "var:test_var:lt:0", "time:compare:gt:6:59", "time:compare:lt:9:00", "time:compare:eq:9:00"]
+requirements=["var:test_var:eq:0", "time:compare:lt:6:59", "stamina:compare:gt:40:player", "money:gt:100:player"]
 ```
 
 ### Options:
-- **var:test_var:eq:0** - check if variable "test_var" equals 0.
-- **var:test_var:gt:0** - check if variable "test_var" is greater than 0.
-- **var:test_var:lt:0** - check if variable "test_var" is less than 0.
-- **time:compare:gt:6:59** - check if current time is after 06:59.
-- **time:compare:lt:9:00** - check if current time is before 09:00.
-- **time:compare:eq:9:00** - check if current time is equal to 09:00.
+- **var:<variable_id>:<comparator\>:<value\>** - check how variable "variable_id" compares to "value".
+- **time:compare:<comparator\>:<value\>** - check how current time compares to "value".
+- **stamina:<comparator\>:<value\>:<target_id>** - check how target's stamina compares to "value".
+- **money:<comparator\>:<value\>:<target_id>** - check how target's money compares to "value".
 
-Time checks use 24 hour format.
+**Comparators:**
+- **eq** - equals
+- **gt** - greater than
+- **lt** - less than
+
+Time checks use 24 hour format, money is always an integer.
 
 ## Effects
 ```
-effects=["shop:store_ID", "var:test_var:set:123", "var:test_var:change:7", "quest:quest_1:set:2", "time:1:30", "money:100"]
+effects=["shop:store_ID", "var:test_var:set:123", "quest:quest_1:set:2", "time:change:1:30", "stamina:change:-30:player", "money:change:100:player"]
 ```
 
 ### Options:
-- **shop:shop_1** - open shop kept with id "shop_1".
-- **var:test_var:set:123** - set variable "test_var" to value "123".
-- **var:test_var:change:7** - increase variable "test_var" by 7.
-- **quest:quest_1:set:2** - set quest with id "quest_1" to state "2".  **Quest manager isn't implemented yet.**
-- **time:1:30** - advance time by 1 hour 30 minutes.
-- **money:100** - increase player money by 100.
+- **shop:<shop_id>** - open shop with provided ID.
+- **var:<variable_id>:<operation\>:<value\>** - modify variable "variable_id" to/by provided value, based on operation.
+- **quest:<quest_id>:<operation\>:<value\>** - modify quest with id "quest_id" to/by provided value, based on operation.  **Quest manager isn't implemented yet.**
+- **time:<operation\>:<hours\>:<minutes\>** - change time to/by "hours" and "minutes" values.
+- **stamina:<operation\>:<value\>:<target_id>** - change target's money to/by provided value, based on operation. Won't go into negatives.
+- **money:<operation\>:<value\>:<target_id>** - change player money to/by provided value, based on operation. Won't go into negatives.
+
+**Operations:**
+- **set** - set variable to specified value.
+- **change** - change variable by specified value (positive or negative).
+
+---
+**Important note:** *<target_id>* only supports "player" as a value at the moment, anything else will return the NPC player is currently interacting with.
