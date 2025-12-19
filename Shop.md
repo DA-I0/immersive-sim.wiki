@@ -3,7 +3,7 @@ Shop configs are used for all in-game vendors, whether it's your traditional wal
 
 These config files are parsed on launch and automatically converted into a form used by the shop system. There's no additional setup required beyond triggering the shop menu with proper store ID.
 
-Shop config files are located in:
+Shop config files are located at:
 `/assets/shops/<filename>.cfg`
 
 # Template
