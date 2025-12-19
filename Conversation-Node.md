@@ -3,7 +3,7 @@ All conversations consist of nodes - there are no additional structures making u
 
 These config files are parsed on launch and automatically converted into a form used by the conversation system. There's no additional setup required beyond triggering a conversation with specific node ID.
 
-These files are located in:
+Node config files are located at:
 `/assets/conversations/<filename>.cfg`
 
 # Template
