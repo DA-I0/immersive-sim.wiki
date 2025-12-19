@@ -1,6 +1,6 @@
 # Intro
 
-These files are located in:
+Item config files are located in:
 `/assets/item_data/<category_folder>/<filename>.cfg`
 
 # Template
