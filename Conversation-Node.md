@@ -1,15 +1,15 @@
 # Intro
-All conversations consist of dialogue nodes. There are no additional structures making up dialogue trees, everything related to the flow of the conversation is contained within these objects.
+All conversations consist of nodes - there are no additional structures making up dialogue trees, everything related to the flow of the conversation is contained within these objects.
 
-These config files are parsed on launch and automatically converted into a form used by the dialogue system. There's no additional setup required beyond triggering a conversation with specific node ID.
+These config files are parsed on launch and automatically converted into a form used by the conversation system. There's no additional setup required beyond triggering a conversation with specific node ID.
 
 These files are located in:
-`/assets/dialogs/<filename>.cfg`
+`/assets/conversations/<filename>.cfg`
 
 # Template
 ```
-id="dialogue_node_ID"
-next_node_id="next_dialogue_node_ID"
+id="conversation_node_ID"
+next_node_id="next_conversation_node_ID"
 generic_text_id="generic_text_key"
 requirements=["requirement_1", "requirement_2"]
 effects=["effect_1", "effect_2"]
@@ -22,14 +22,14 @@ player_reply_ids=["player_node_ID", "player_node_ID_2"]
 - **generic_text_id** - term key of a generic line to use as a content for this node. Grabbed from the localisation database. [Optional, String]
 - **requirements** - array of requirements to make this node available. Mostly used for player's dialogue options. [Optional, Array of strings]
 - **effects** - results of accessing this node, possible effects include: opening shop UI, modifying a variable, setting quest status, adjusting time and modifying player's money. Triggered only for player choices. [Optional, Array of strings]
-- **player_reply_ids** - array containing **id** of dialogue nodes representing player reply choices for this node. Leave empty `[]` to disable player replies and proceed directly to the next node/end conversation. [Mandatory, Array of strings]
+- **player_reply_ids** - array containing **id** of conversation nodes representing player reply choices to this node. Leave empty `[]` to disable player replies and proceed directly to the next node/end conversation. [Mandatory, Array of strings]
 
 # Special Parameters
 Some parameters act as commands which can be parsed to trigger various in-game effects. Check the list below for possible actions.
 
 ## Next Node ID
 ```
-next_node_id="sample_dialog_node_2"
+next_node_id="sample_conversation_node_2"
 next_node_id="end"
 ```
 
